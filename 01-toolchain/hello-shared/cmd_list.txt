@@ -1,0 +1,12 @@
+make clean
+make CROSS_COMPILE=aarch64-linux-
+
+file hello
+file libmessage.so
+
+aarch64-linux-readelf -d hello
+aarch64-linux-readelf -d hello | grep NEEDED
+aarch64-linux-readelf -s hello | grep -E "print_message"
+aarch64-linux-readelf -s libmessage.so | grep -E "print_message"
+aarch64-linux-readelf -l hello
+aarch64-linux-readelf -d libmessage.so
