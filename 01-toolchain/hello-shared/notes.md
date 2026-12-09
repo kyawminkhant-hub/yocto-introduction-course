@@ -19,9 +19,18 @@ make CROSS_COMPILE=aarch64-linux-
 
 I chose `$ORIGIN`**-based RUNPATH** because it allows the executable to locate its shared library relative to its own location. The executable and shared library can be copied to another machine without changing any absolute paths.
 
+## Run it on ARM64 hardware
+
+Target board: Raspberry Pi Zero 2W
+
+```bash
+./hello 
+Hello from a shared library!
+```
+
 ## Problems and Observations
 
-No compilation or linking errors during build. The optional runtime test on ARM64 hardware has not yet been performed.
+No compilation, linking, or runtime errors occurred.
 
 ## Q&A
 
@@ -29,13 +38,11 @@ No compilation or linking errors during build. The optional runtime test on ARM6
 
 💬 The compiler option is `-fPIC` (Position Independent Code). `-fPIC` makes object code suitable for shared libraries that can be loaded at different memory addresses.
 
----
 
 ❓ Why does successfully compiling on your Linux PC not imply that the resulting program can run on that PC?
 
 💬 Because cross-compilation generates machine code for a different target architecture, not necessarily the architecture of the Linux PC doing the compilation.
 
----
 
 ❓Use your cross-toolchain's ELF tools to answer these questions:
 
