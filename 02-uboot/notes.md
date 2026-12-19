@@ -82,7 +82,7 @@ git clone --depth=1 --single-branch --branch master https://github.com/raspberry
 For **Raspberry Pi Zero 2 W**:
 - `boot/bcm2710-rpi-zero-2-w.dtb`
 - `boot/bootcode.bin`
-- `boot/start.elf
+- `boot/start.elf`
 - `boot/fixup.dat`
 - `boot/overlays/disable-bt.dtbo`
 
@@ -138,7 +138,7 @@ sudo umount /mnt/boot
 
 **Task 2.6 — Boot the board.**
 
-```shell
+```text
 U-Boot 2026.04 (Dec 19 2026 - 16:57:40 +0700)
 
 DRAM:  448 MiB
