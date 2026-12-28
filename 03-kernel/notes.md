@@ -10,7 +10,8 @@
 
 - There is a ready-made baseline config for the Pi 4 / Zero 2 W in `arch/arm64/configs/`. Which file is it, and what does `make <that>` actually produce?
 
-  **Config**: `bcm2711_defconfig`
+**Config**: `bcm2711_defconfig`
+
 
 ```shell
 make bcm2711_defconfig
@@ -59,13 +60,14 @@ uname -r
 
 - One build produces **three** kinds of deliverable. What are they, and where does each land in the tree?
 
-1. **Kernel Image**: `arch/arm64/boot/Image`
-   **ELF kernel image for debugging with GDB**: `vmlinux` 
-
-2. **Device Tree Blobs**: `arch/arm64/boot/dts/broadcom/bcm2710-rpi-zero-2-w.dtb`
-   **Overlay:** `arch/arm64/boot/dts/overlays/disable-bt.dtbo` 
-
-3. **Kernel Modules**: `.ko` files are generated throughout build tree, depending on the module.
+1. Kernel Images
+- Bootable kernel image: arch/arm64/boot/Image
+- ELF kernel image (for GDB debugging): vmlinux
+2. Device Tree Files
+- Device Tree Blob (DTB): arch/arm64/boot/dts/broadcom/bcm2710-rpi-zero-2-w.dtb
+- Device Tree Overlay (DTBO): arch/arm64/boot/dts/overlays/disable-bt.dtbo
+3. Kernel Modules
+- Module files: .ko files generated in various locations throughout the build tree, depending on the module.
 
 - ❓ How do you confirm the file you produced is an arm64 kernel and not an x86 one — _without_ booting it? (Hint: one command, and it is in the lesson.)
 
@@ -134,7 +136,7 @@ ls /mnt/rootfs/lib/modules/
 
 ### Setting up minimal rootfs using BusyBox
 
-1. **Download and configure BusyBox**:
+**Download and configure BusyBox**:
 
 ```shell
 make defconfig
@@ -145,26 +147,26 @@ make menuconfig
  - Disable `tc` and `SHA1_HWACCEL`.
 - Enable **Build static binary (no shared libs)** under **Settings**.
 
-2. **Cross-compile BusyBox**:
+**Cross-compile BusyBox**:
 
 ```shell
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux- -j$(nproc)
 ```
 
-3. **Install BusyBox into the root filesystem**:
+**Install BusyBox into the root filesystem**:
 
 ```shell
 sudo env "PATH=$PATH" make ARCH=arm64 CROSS_COMPILE=aarch64-linux- \
 	CONFIG_PREFIX=/mnt/rootfs install
 ```
 
-4. **Create the required rootfs directories**
+**Create the required rootfs directories**
 
 ```shell
 sudo mkdir -p /mnt/rootfs/{dev,proc,sys,etc/init.d}
 ```
 
-5. **Configure BusyBox init**
+**Configure BusyBox init**
 
 Create `/mnt/rootfs/etc/inittab` with the following contents:
 
@@ -173,7 +175,7 @@ Create `/mnt/rootfs/etc/inittab` with the following contents:
 ttyAMA0::askfirst:/bin/sh
 ```
 
-6. **Create the initialization script**
+**Create the initialization script**
    
 Create `/mnt/rootfs/etc/init.d/rcS` with the following contents:
 
@@ -198,7 +200,7 @@ sudo chmod +x /mnt/rootfs/etc/init.d/rcS
 
 ## Problems Faced & Fixes
 
-### No Serial Output After Kernel
+### No serial output after kernel loaded
 
 To show kernel boot log in `console`, device tree overlay `disable-bt.dto` needed to be applied:
 
