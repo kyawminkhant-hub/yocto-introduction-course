@@ -1,0 +1,8 @@
+~ # uname -a
+Linux (none) 6.18.70-v8-kyawminkhant+ #1 SMP PREEMPT Sun Dec 27 18:01:45 +07 2026 aarch64 GNU/Linux
+
+~ # cat /proc/version
+Linux version 6.18.70-v8-kyawminkhant+ (kmk@ubuntupc) (aarch64-linux-gcc.br_real (toolchains.bootlin.com 2026.08-1) 15.3.0, GNU ld (GNU Binutils) 2.45.1) #1 SMP PREEMPT Sun Dec 27 18:01:45 +07 2026
+
+~ # cat /proc/cmdline
+console=ttyAMA0,115200 root=/dev/mmcblk0p2 rw rootwait earlycon
